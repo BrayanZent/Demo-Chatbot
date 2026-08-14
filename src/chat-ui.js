@@ -14,6 +14,9 @@
   }
 
   function renderState(stateId) {
+    if (stateId === "reservar_nombre") {
+      collectedData = {};
+    }
     var state = getState(stateId);
     var text = renderTemplate(state.message, collectedData);
     addBubble(text, "bot");
@@ -43,7 +46,13 @@
       sendBtn.textContent = "Enviar";
       sendBtn.addEventListener("click", function () {
         var value = input.value.trim();
-        if (!value) return;
+        if (!value) {
+          input.classList.add("input-error");
+          setTimeout(function () {
+            input.classList.remove("input-error");
+          }, 400);
+          return;
+        }
         addBubble(value, "user");
         var result = applyInput(stateId, value, collectedData);
         collectedData = result.data;

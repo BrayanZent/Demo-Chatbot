@@ -107,6 +107,12 @@ body {
   border-radius: 16px;
   border: 1px solid #ccc;
   font-size: 13px;
+  transition: border-color 0.15s ease;
+}
+
+.text-input-row input.input-error {
+  border-color: #e24b4a;
+  border-width: 2px;
 }
 
 .text-input-row button {
