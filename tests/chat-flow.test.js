@@ -44,6 +44,8 @@
   assertThrows(function () { applyOption("menu", 99); }, "applyOption debe lanzar error con una opción inválida");
   assertThrows(function () { applyOption("reservar_nombre", 0); }, "applyOption debe lanzar error en un estado de tipo input");
 
+  assertEqual(applyOption("horario_ubicacion", 0), "como_llegar", "la opción 0 de horario_ubicacion debe llevar a 'como_llegar'");
+
   var paso1 = applyInput("reservar_nombre", "Camila", {});
   assertEqual(paso1.nextState, "reservar_telefono", "después del nombre debe seguir 'reservar_telefono'");
   assertEqual(paso1.data, { nombre: "Camila" }, "applyInput debe guardar el nombre capturado");

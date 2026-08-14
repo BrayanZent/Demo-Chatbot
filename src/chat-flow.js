@@ -19,7 +19,15 @@ const chatFlow = {
     horario_ubicacion: {
       type: "options",
       message: "📍 Estamos en Av. Irarrázaval 1450, Ñuñoa.\n🕐 Martes a domingo, 12:30 a 22:30 hrs. Lunes cerrado.",
-      options: [{ label: "Volver al menú", next: "menu" }]
+      options: [
+        { label: "Cómo llegar", next: "como_llegar" },
+        { label: "Volver al menú", next: "menu" }
+      ]
+    },
+    como_llegar: {
+      type: "options",
+      message: "Puedes llegar por acá: https://maps.google.com/?q=Av.+Irarrazaval+1450+Nunoa (link de ejemplo, no funcional en este demo).",
+      options: [{ label: "Volver", next: "horario_ubicacion" }]
     },
     reservar_nombre: {
       type: "input",
